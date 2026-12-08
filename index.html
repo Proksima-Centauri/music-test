@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nauka Nut – Inteligentny Trener</title>
+    <title>Muzyczna Pracownia</title>
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --accent: #38bdf8;
-            --accent-hover: #0284c7;
-            --text: #f8fafc;
-            --text-muted: #94a3b8;
-            --correct: #22c55e;
-            --wrong: #ef4444;
-            --warning: #f59e0b;
-            --purple: #a855f7;
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --accent: #3fb950;
+            --accent-hover: #2ea043;
+            --text: #e6edf3;
+            --text-muted: #8b949e;
+            --correct: #3fb950;
+            --wrong: #f85149;
+            --warning: #d29922;
+            --purple: #bc8cff;
         }
 
         * {
@@ -453,7 +453,7 @@
             padding: 10px 22px;
             border: 1px solid var(--accent);
             border-radius: 10px;
-            background: rgba(56, 189, 248, 0.12);
+            background: rgba(63, 185, 80, 0.1);
             color: var(--accent);
             font-size: 1rem;
             font-weight: 800;
@@ -461,7 +461,7 @@
         }
 
         .progress-menu-btn:hover {
-            background: rgba(56, 189, 248, 0.22);
+            background: rgba(63, 185, 80, 0.16);
         }
 
         .progress-filter {
@@ -516,7 +516,7 @@
 
         .progress-chart-line {
             fill: none;
-            stroke: #38bdf8;
+            stroke: #3fb950;
             stroke-width: 2.5;
             opacity: 0.75;
         }
@@ -777,7 +777,7 @@
 
         .interval-open-input:focus {
             border-color: var(--accent);
-            outline: 2px solid rgba(56, 189, 248, 0.2);
+            outline: 2px solid rgba(63, 185, 80, 0.2);
         }
 
         .rhythm-notation-frame {
@@ -927,8 +927,8 @@
             margin-top: -6px;
             border-radius: 50%;
             border: 3px solid #0f172a;
-            background: linear-gradient(135deg, #7dd3fc, var(--accent));
-            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3), 0 2px 8px rgba(0, 0, 0, 0.35);
+            background: linear-gradient(135deg, #56d364, var(--accent));
+            box-shadow: 0 0 0 2px rgba(63, 185, 80, 0.22), 0 2px 8px rgba(0, 0, 0, 0.35);
             transition: box-shadow 0.2s ease, transform 0.2s ease;
         }
 
@@ -941,7 +941,7 @@
         input[type="range"]::-moz-range-progress {
             height: 8px;
             border-radius: 999px;
-            background: rgba(56, 189, 248, 0.65);
+            background: rgba(63, 185, 80, 0.65);
         }
 
         input[type="range"]::-moz-range-thumb {
@@ -949,18 +949,18 @@
             height: 14px;
             border-radius: 50%;
             border: 3px solid #0f172a;
-            background: linear-gradient(135deg, #7dd3fc, var(--accent));
-            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3), 0 2px 8px rgba(0, 0, 0, 0.35);
+            background: linear-gradient(135deg, #56d364, var(--accent));
+            box-shadow: 0 0 0 2px rgba(63, 185, 80, 0.22), 0 2px 8px rgba(0, 0, 0, 0.35);
             transition: box-shadow 0.2s ease, transform 0.2s ease;
         }
 
         input[type="range"]:hover::-webkit-slider-thumb {
-            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2), 0 2px 8px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 0 0 4px rgba(63, 185, 80, 0.2), 0 2px 8px rgba(0, 0, 0, 0.35);
             transform: scale(1.08);
         }
 
         input[type="range"]:hover::-moz-range-thumb {
-            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2), 0 2px 8px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 0 0 4px rgba(63, 185, 80, 0.2), 0 2px 8px rgba(0, 0, 0, 0.35);
             transform: scale(1.08);
         }
 
@@ -1007,7 +1007,7 @@
             align-items: center;
             color: #ffffff;
             font-weight: bold;
-            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.4);
+            box-shadow: 0 8px 20px rgba(63, 185, 80, 0.16);
         }
 
         .result-score-circle .big-num {
@@ -1183,13 +1183,302 @@
                 padding: 14px;
             }
         }
+
+        body {
+            align-items: flex-start;
+            background: var(--bg-color);
+            color-scheme: dark;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        h1,
+        h2,
+        .menu-tile-title,
+        .interval-learning-name,
+        .music-result-score {
+            color: var(--text);
+        }
+
+        .container,
+        .home-screen {
+            max-width: 980px;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            background: var(--bg-color);
+            box-shadow: none;
+        }
+
+        .container {
+            gap: 20px;
+        }
+
+        .home-screen {
+            gap: 24px;
+        }
+
+        .main-tabs {
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            background: var(--card-bg);
+        }
+
+        .tab-btn {
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn.active {
+            background: #21262d;
+            color: var(--text);
+            box-shadow: inset 0 0 0 1px #30363d;
+        }
+
+        .btn,
+        .back-menu-btn,
+        .progress-menu-btn,
+        .music-learning-tile,
+        .music-answer,
+        .interval-learning-tile,
+        .rhythm-value-btn,
+        .rhythm-edit-btn {
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            background: var(--card-bg);
+            color: var(--text);
+        }
+
+        .btn:hover,
+        .back-menu-btn:hover,
+        .music-learning-tile:hover,
+        .music-learning-tile.active,
+        .music-answer:hover:not(:disabled),
+        .interval-learning-tile:hover,
+        .rhythm-value-btn:hover,
+        .rhythm-edit-btn:hover {
+            border-color: #8b949e;
+            background: #21262d;
+            color: var(--text);
+        }
+
+        .btn-primary,
+        .btn-primary:hover {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: #0d1117;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .test-config-card,
+        .test-results-card,
+        .music-quiz-card,
+        .progress-filter,
+        .music-answer {
+            border-color: #30363d;
+            background: var(--card-bg);
+        }
+
+        .menu-tile {
+            min-height: 170px;
+            border-color: #30363d;
+            border-radius: 8px;
+            background: var(--card-bg);
+        }
+
+        .menu-tile:hover {
+            transform: translateY(-2px);
+            border-color: #8b949e;
+            background: #21262d;
+        }
+
+        .menu-tile-icon {
+            display: grid;
+            width: 40px;
+            height: 40px;
+            place-items: center;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            color: var(--text-muted);
+        }
+
+        .menu-tile-icon svg,
+        .ui-icon {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.7;
+        }
+
+        .ui-icon {
+            flex: 0 0 auto;
+            width: 16px;
+            height: 16px;
+        }
+
+        .menu-tile-title {
+            font-size: 1.02rem;
+        }
+
+        .menu-utility-actions {
+            justify-content: flex-start;
+        }
+
+        .progress-menu-btn {
+            min-height: 40px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .progress-menu-btn:hover {
+            border-color: #8b949e;
+            background: #21262d;
+        }
+
+        .music-learning-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .music-learning-tile {
+            min-height: 76px;
+        }
+
+        .music-learning-tile.active {
+            border-color: var(--accent);
+        }
+
+        .music-answer.correct {
+            border-color: var(--correct);
+            background: rgba(63, 185, 80, 0.12);
+        }
+
+        .music-answer.wrong {
+            border-color: var(--wrong);
+            background: rgba(248, 81, 73, 0.12);
+        }
+
+        .test-progress-bar-container,
+        .main-tabs,
+        .progress-chart-scroll,
+        .music-quiz-card,
+        .music-learning-tile,
+        .music-answer,
+        .interval-learning-tile,
+        .test-config-card,
+        .test-results-card {
+            background-color: var(--card-bg);
+        }
+
+        .test-progress-fill,
+        .progress-chart-line {
+            background: var(--accent);
+            stroke: var(--accent);
+        }
+
+        .progress-chart-grid {
+            stroke: #30363d;
+        }
+
+        .progress-chart-axis,
+        .progress-chart-point {
+            stroke: #8b949e;
+        }
+
+        .progress-chart-label,
+        .progress-chart-axis-title {
+            fill: var(--text-muted);
+        }
+
+        .interval-open-input,
+        select {
+            border-color: #30363d;
+            border-radius: 6px;
+            background: var(--bg-color);
+            color: var(--text);
+        }
+
+        .interval-open-input:focus {
+            border-color: var(--accent);
+            outline-color: rgba(63, 185, 80, 0.25);
+        }
+
+        .result-score-circle {
+            border: 1px solid #30363d;
+            background: var(--card-bg);
+            color: var(--text);
+            box-shadow: none;
+        }
+
+        .streak-banner {
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            text-shadow: none;
+        }
+
+        .streak-banner.show {
+            animation: none;
+        }
+
+        .site-footer {
+            border-color: #30363d;
+        }
+
+        @media (max-width: 800px) {
+            .music-learning-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .music-learning-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container,
+            .home-screen {
+                border-radius: 8px;
+            }
+        }
     </style>
 </head>
 <body>
 
 <canvas id="confettiCanvas"></canvas>
 
-<div id="streak-banner" class="streak-banner">🔥 5 Z RZĘDU!</div>
+<div id="streak-banner" class="streak-banner">5 Z RZĘDU!</div>
+
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="icon-notes" viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h16M4 21h16"/><path d="M14 4v11.5a2.5 2.5 0 1 1-2-2.45V7l7-1v7.5a2.5 2.5 0 1 1-2-2.45V5"/></symbol>
+    <symbol id="icon-headphones" viewBox="0 0 24 24"><path d="M3 13v-1a9 9 0 0 1 18 0v1"/><path d="M5 12h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2Zm12 0h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="icon-intervals" viewBox="0 0 24 24"><path d="M5 18V8l7-2v10"/><path d="M12 16V5l7-2v10"/><ellipse cx="3.5" cy="19" rx="2.5" ry="1.5" transform="rotate(-20 3.5 19)"/><ellipse cx="10.5" cy="17" rx="2.5" ry="1.5" transform="rotate(-20 10.5 17)"/><ellipse cx="17.5" cy="14" rx="2.5" ry="1.5" transform="rotate(-20 17.5 14)"/></symbol>
+    <symbol id="icon-chord" viewBox="0 0 24 24"><path d="M5 17V8l6-2v9M11 15V5l6-2v10M17 13V6l4-1v7"/><ellipse cx="3.5" cy="18" rx="2.5" ry="1.5" transform="rotate(-20 3.5 18)"/><ellipse cx="9.5" cy="16" rx="2.5" ry="1.5" transform="rotate(-20 9.5 16)"/><ellipse cx="15.5" cy="14" rx="2.5" ry="1.5" transform="rotate(-20 15.5 14)"/></symbol>
+    <symbol id="icon-scale" viewBox="0 0 24 24"><path d="M4 20V4m5 16V8m5 12V6m5 14V3"/></symbol>
+    <symbol id="icon-rhythm" viewBox="0 0 24 24"><path d="M4 7h3v3H4zM10 14h3v3h-3zM17 5h3v3h-3zM17 16h3v3h-3z"/><path d="m7 8 3 6m3 1 4-9m0 11-4-1"/></symbol>
+    <symbol id="icon-melody" viewBox="0 0 24 24"><path d="M3 5h18M3 9h18M3 13h18M3 17h18M3 21h18"/><path d="M13 3v12a2.5 2.5 0 1 1-2-2.45V6l7-1v7.5"/></symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5v17m4-15h8m-8 4h8"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
 
 <main class="home-screen" id="home-screen">
     <header class="home-screen-header">
@@ -1199,44 +1488,44 @@
 
     <div class="menu-tiles">
         <button class="menu-tile" type="button" onclick="openModule('notes')">
-            <span class="menu-tile-icon" aria-hidden="true">🎼</span>
+            <span class="menu-tile-icon" aria-hidden="true"><svg><use href="#icon-notes"></use></svg></span>
             <span class="menu-tile-title">Rozpoznawanie wysokości nut w oktawach</span>
             <span class="menu-tile-description">Ćwicz czytanie nut na pięciolinii, znaki chromatyczne i oktawy.</span>
         </button>
         <button class="menu-tile" type="button" onclick="openModule('music')">
-            <span class="menu-tile-icon" aria-hidden="true">🎧</span>
+            <span class="menu-tile-icon" aria-hidden="true"><svg><use href="#icon-headphones"></use></svg></span>
             <span class="menu-tile-title">Rozpoznawanie utworów</span>
             <span class="menu-tile-description">Posłuchaj fragmentów nagrań z assets i wybierz właściwy utwór.</span>
         </button>
         <button class="menu-tile" type="button" onclick="openModule('intervals')">
-            <span class="menu-tile-icon" aria-hidden="true">🎹</span>
+            <span class="menu-tile-icon" aria-hidden="true"><svg><use href="#icon-intervals"></use></svg></span>
             <span class="menu-tile-title">Rozpoznawanie interwałów</span>
             <span class="menu-tile-description">Rozpoznawaj ze słuchu odległości między dwoma dźwiękami.</span>
         </button>
         <button class="menu-tile" type="button" onclick="openModule('triads')">
-            <span class="menu-tile-icon" aria-hidden="true">🎶</span>
+            <span class="menu-tile-icon" aria-hidden="true"><svg><use href="#icon-chord"></use></svg></span>
             <span class="menu-tile-title">Rozpoznawanie trójdźwięków</span>
             <span class="menu-tile-description">Ucz się i rozpoznawaj ze słuchu rodzaje akordów.</span>
         </button>
         <button class="menu-tile" type="button" onclick="openModule('scales')">
-            <span class="menu-tile-icon" aria-hidden="true">🎹</span>
+            <span class="menu-tile-icon" aria-hidden="true"><svg><use href="#icon-scale"></use></svg></span>
             <span class="menu-tile-title">Rozpoznawanie gam</span>
             <span class="menu-tile-description">Poznawaj i rozpoznawaj różne rodzaje gam.</span>
         </button>
         <button class="menu-tile" type="button" onclick="openModule('rhythm')">
-            <span class="menu-tile-icon" aria-hidden="true">🥁</span>
+            <span class="menu-tile-icon" aria-hidden="true"><svg><use href="#icon-rhythm"></use></svg></span>
             <span class="menu-tile-title">Dyktando rytmiczne</span>
             <span class="menu-tile-description">Ćwicz rozpoznawanie rytmów ze słuchu.</span>
         </button>
         <button class="menu-tile" type="button" onclick="openModule('melodic-rhythm')">
-            <span class="menu-tile-icon" aria-hidden="true">🎼</span>
+            <span class="menu-tile-icon" aria-hidden="true"><svg><use href="#icon-melody"></use></svg></span>
             <span class="menu-tile-title">Dyktando melodyczno-rytmiczne</span>
             <span class="menu-tile-description">Rozpoznawaj rytm i wysokość dźwięków zapisanych na pięciolinii.</span>
         </button>
     </div>
 
     <div class="menu-utility-actions">
-        <button class="progress-menu-btn" type="button" onclick="openModule('progress')">📈 Progres</button>
+        <button class="progress-menu-btn" type="button" onclick="openModule('progress')"><svg class="ui-icon" aria-hidden="true"><use href="#icon-scale"></use></svg> Progres</button>
     </div>
 
     <footer class="site-footer">Copyright Józef Grabowski &amp; GPT-6 Luna 2026</footer>
@@ -1249,10 +1538,10 @@
     <!-- Wybór Trybu Głównego -->
     <div class="main-tabs">
         <button class="tab-btn active" id="tab-learn" onclick="switchMainTab('learn')">
-            📚 Tryb Nauki
+            <svg class="ui-icon" aria-hidden="true"><use href="#icon-book"></use></svg> Tryb Nauki
         </button>
         <button class="tab-btn" id="tab-test" onclick="switchMainTab('test')">
-            ⏱ Tryb Testu
+            <svg class="ui-icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Tryb Testu
         </button>
     </div>
 
@@ -1264,7 +1553,7 @@
 
     <!-- Karta Personalizacji Testu (Konfigurator przed testem) -->
     <div class="test-config-card" id="test-config-card">
-        <h2 style="color: var(--accent); text-align: center; font-size: 1.3rem;">⚙️ Personalizacja Testu</h2>
+        <h2 style="color: var(--accent); text-align: center; font-size: 1.3rem;">Personalizacja testu</h2>
         
         <div class="config-group">
             <label for="cfg-questions-count">Liczba pytań:</label>
@@ -1307,7 +1596,7 @@
         </div>
 
         <button class="btn btn-primary" style="padding: 12px; font-size: 1.05rem; margin-top: 8px;" onclick="confirmTestConfigAndStart()">
-            🚀 Rozpocznij Test
+            Rozpocznij test
         </button>
     </div>
 
@@ -1320,7 +1609,7 @@
     <div class="instruction" id="instruction">Wczytywanie zadania...</div>
 
     <div class="learn-hint-row" id="learn-hint-row">
-        <button class="hint-btn" id="hint-toggle-btn" type="button" onclick="toggleOctaveHint()">💡 Pokaż podpowiedź</button>
+        <button class="hint-btn" id="hint-toggle-btn" type="button" onclick="toggleOctaveHint()">Pokaż podpowiedź</button>
     </div>
 
     <!-- Obszar Pięciolinii -->
@@ -1350,14 +1639,14 @@
         <div id="test-comment" style="font-size: 1.1rem; font-weight: bold;"></div>
         <div id="test-mistakes-summary" style="width: 100%; text-align: left;"></div>
         <button class="btn btn-primary" style="padding: 12px 24px; font-size: 1.05rem;" onclick="openTestConfig()">
-            🔄 Rozpocznij Nowy Test
+            Rozpocznij nowy test
         </button>
     </div>
 
     <!-- Sekcja Najczęstszych Pomyłek dla Nauki -->
     <div class="mistakes-section" id="learn-mistakes-section">
         <div class="mistakes-title">
-            <span>📊 Twoje pomyłki w sesji nauki</span>
+            <span>Twoje pomyłki w sesji nauki</span>
             <button class="clear-stats-btn" onclick="resetMistakes()">wyczyść statystyki</button>
         </div>
         <div id="mistakes-list-container">
@@ -1373,8 +1662,8 @@
     <h1>Rozpoznawanie utworów</h1>
 
     <div class="main-tabs music-mode-tabs">
-        <button class="tab-btn active" id="music-learn-tab" type="button" onclick="setMusicMode('learn')">📚 Tryb Nauki</button>
-        <button class="tab-btn" id="music-test-tab" type="button" onclick="setMusicMode('test')">📝 Tryb Testu</button>
+        <button class="tab-btn active" id="music-learn-tab" type="button" onclick="setMusicMode('learn')"><svg class="ui-icon" aria-hidden="true"><use href="#icon-book"></use></svg> Tryb nauki</button>
+        <button class="tab-btn" id="music-test-tab" type="button" onclick="setMusicMode('test')"><svg class="ui-icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Tryb testu</button>
     </div>
 
     <section id="music-learning-view">
@@ -1393,7 +1682,8 @@
                 <option value="5">5 pytań</option>
                 <option value="10" selected>10 pytań</option>
                 <option value="15">15 pytań</option>
-                <option value="20">20 pytań (wszystkie utwory)</option>
+                <option value="20">20 pytań</option>
+                <option value="33">33 pytania (wszystkie utwory)</option>
             </select>
         </div>
         <div class="config-group">
@@ -1441,8 +1731,8 @@
     <h1>Rozpoznawanie interwałów</h1>
 
     <div class="main-tabs interval-mode-tabs">
-        <button class="tab-btn active" id="interval-learn-tab" type="button" onclick="setIntervalMode('learn')">📚 Tryb Nauki</button>
-        <button class="tab-btn" id="interval-test-tab" type="button" onclick="setIntervalMode('test')">📝 Tryb Testu</button>
+        <button class="tab-btn active" id="interval-learn-tab" type="button" onclick="setIntervalMode('learn')"><svg class="ui-icon" aria-hidden="true"><use href="#icon-book"></use></svg> Tryb nauki</button>
+        <button class="tab-btn" id="interval-test-tab" type="button" onclick="setIntervalMode('test')"><svg class="ui-icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Tryb testu</button>
     </div>
 
     <section id="interval-learning-view">
@@ -1479,7 +1769,7 @@
             <div class="music-status" id="interval-status" aria-live="polite"></div>
             <h2 class="music-question-title">Jaki interwał słyszysz?</h2>
             <p class="music-answer-composer" style="text-align: center;">Usłyszysz dwa dźwięki zagrane po kolei, w górę.</p>
-            <button class="btn btn-primary music-next-btn" id="interval-play-btn" type="button" onclick="playCurrentInterval()">🔊 Odtwórz interwał</button>
+            <button class="btn btn-primary music-next-btn" id="interval-play-btn" type="button" onclick="playCurrentInterval()">Odtwórz interwał</button>
             <div class="music-answer-grid" id="interval-answer-grid"></div>
             <div class="interval-open-answer" id="interval-open-answer" style="display: none;">
                 <input class="interval-open-input" id="interval-answer-input" type="text" autocomplete="off" placeholder="Wpisz nazwę interwału">
@@ -1505,8 +1795,8 @@
     <h1 id="theory-screen-title"></h1>
 
     <div class="main-tabs theory-mode-tabs">
-        <button class="tab-btn active" id="theory-learn-tab" type="button" onclick="setTheoryMode('learn')">📚 Tryb Nauki</button>
-        <button class="tab-btn" id="theory-test-tab" type="button" onclick="setTheoryMode('test')">📝 Tryb Testu</button>
+        <button class="tab-btn active" id="theory-learn-tab" type="button" onclick="setTheoryMode('learn')"><svg class="ui-icon" aria-hidden="true"><use href="#icon-book"></use></svg> Tryb nauki</button>
+        <button class="tab-btn" id="theory-test-tab" type="button" onclick="setTheoryMode('test')"><svg class="ui-icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Tryb testu</button>
     </div>
 
     <section id="theory-learning-view">
@@ -1539,7 +1829,7 @@
             <div class="music-status" id="theory-status" aria-live="polite"></div>
             <h2 class="music-question-title" id="theory-question-title"></h2>
             <p class="music-answer-composer" id="theory-hearing-instruction" style="text-align: center;"></p>
-            <button class="btn btn-primary music-next-btn" type="button" onclick="playCurrentTheoryQuestion()">🔊 Odtwórz ponownie</button>
+            <button class="btn btn-primary music-next-btn" type="button" onclick="playCurrentTheoryQuestion()">Odtwórz ponownie</button>
             <div class="music-answer-grid" id="theory-answer-grid"></div>
             <div class="interval-open-answer" id="theory-open-answer" style="display: none;">
                 <input class="interval-open-input" id="theory-answer-input" type="text" autocomplete="off" placeholder="Wpisz odpowiedź">
@@ -1592,8 +1882,8 @@
     <h1>Dyktando rytmiczne</h1>
 
     <div class="main-tabs rhythm-mode-tabs">
-        <button class="tab-btn active" id="rhythm-learn-tab" type="button" onclick="setRhythmMode('learn')">📚 Tryb Nauki</button>
-        <button class="tab-btn" id="rhythm-test-tab" type="button" onclick="setRhythmMode('test')">📝 Tryb Testu</button>
+        <button class="tab-btn active" id="rhythm-learn-tab" type="button" onclick="setRhythmMode('learn')"><svg class="ui-icon" aria-hidden="true"><use href="#icon-book"></use></svg> Tryb nauki</button>
+        <button class="tab-btn" id="rhythm-test-tab" type="button" onclick="setRhythmMode('test')"><svg class="ui-icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Tryb testu</button>
     </div>
 
     <section id="rhythm-learning-view">
@@ -1638,7 +1928,7 @@
             <div class="music-status" id="rhythm-status" aria-live="polite"></div>
             <h2 class="music-question-title">Który zapis odpowiada usłyszanemu rytmowi?</h2>
             <p class="music-answer-composer" style="text-align: center;">Przed rytmem usłyszysz jeden pusty takt 4/4 odliczany ćwierćnutami.</p>
-            <button class="btn btn-primary music-next-btn" type="button" onclick="playCurrentRhythm()">🔊 Odtwórz rytm</button>
+            <button class="btn btn-primary music-next-btn" type="button" onclick="playCurrentRhythm()">Odtwórz rytm</button>
             <div class="music-answer-grid" id="rhythm-answer-grid"></div>
             <div class="rhythm-open-answer" id="rhythm-open-answer" style="display: none;">
                 <p class="music-answer-composer">Ułóż rytm na pięciolinii w metrum 4/4, dodając nuty lub pauzy.</p>
@@ -1690,8 +1980,8 @@
     <h1>Dyktando melodyczno-rytmiczne</h1>
 
     <div class="main-tabs melodic-rhythm-mode-tabs">
-        <button class="tab-btn active" id="melodic-rhythm-learn-tab" type="button" onclick="setMelodicRhythmMode('learn')">📚 Tryb Nauki</button>
-        <button class="tab-btn" id="melodic-rhythm-test-tab" type="button" onclick="setMelodicRhythmMode('test')">📝 Tryb Testu</button>
+        <button class="tab-btn active" id="melodic-rhythm-learn-tab" type="button" onclick="setMelodicRhythmMode('learn')"><svg class="ui-icon" aria-hidden="true"><use href="#icon-book"></use></svg> Tryb nauki</button>
+        <button class="tab-btn" id="melodic-rhythm-test-tab" type="button" onclick="setMelodicRhythmMode('test')"><svg class="ui-icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Tryb testu</button>
     </div>
 
     <section id="melodic-rhythm-learning-view">
@@ -1735,7 +2025,7 @@
         <div class="music-quiz-card">
             <div class="music-status" id="melodic-rhythm-status" aria-live="polite"></div>
             <h2 class="music-question-title">Zapisz usłyszany rytm i wysokości dźwięków.</h2>
-            <button class="btn btn-primary music-next-btn" type="button" onclick="playCurrentMelodicRhythm()">🔊 Odtwórz ponownie</button>
+            <button class="btn btn-primary music-next-btn" type="button" onclick="playCurrentMelodicRhythm()">Odtwórz ponownie</button>
             <div class="music-answer-grid" id="melodic-rhythm-answer-grid"></div>
             <div class="rhythm-open-answer" id="melodic-rhythm-open-answer" style="display: none;">
                 <label class="music-answer-composer" for="melodic-rhythm-pitch">Wysokość dodawanej nuty</label>
@@ -1809,7 +2099,7 @@
     resizeConfettiCanvas();
 
     function triggerConfetti() {
-        const colors = ['#f59e0b', '#38bdf8', '#22c55e', '#ec4899', '#a855f7', '#eab308'];
+        const colors = ['#3fb950', '#8b949e', '#6e7681', '#d29922'];
         for (let i = 0; i < 120; i++) {
             confettiParticles.push({
                 x: window.innerWidth / 2 + (Math.random() * 200 - 100),
@@ -1981,7 +2271,91 @@
             id: 'mozart-symphony-25-fourth',
             composer: 'Wolfgang Amadeusz Mozart',
             title: 'Symfonia g-moll nr 25, KV 183 — cz. IV',
-            file: 'Mozart Symphony No. 25 in G minor, K. 183 - IV. Allegro, Conductor Christian Ehwald.mp3'
+            file: 'Mozart Symphony No. 25 in G minor, K. 183 - IV. Allegro, Conductor Christian Ehwald.mp3',
+            alternateFiles: [
+                'YTDown.com_YouTube_Media_5KpVRw7u_hE_Mozart-Symphony-No-25-in-G-Minor-K-183-IV-Allegro_009_vbr.mp3'
+            ]
+        },
+        {
+            id: 'mozart-symphony-40-first',
+            composer: 'Wolfgang Amadeusz Mozart',
+            title: 'Symfonia g-moll nr 40, KV 550 — cz. I',
+            file: 'YTDown.com_YouTube_Media_5LwsUyKI9a4_Wolfgang-Amadeus-Mozart-Symfonia-g-moll-KV-550-część-I_007_vbr.mp3'
+        },
+        {
+            id: 'mozart-don-giovanni-commendatore',
+            composer: 'Wolfgang Amadeusz Mozart',
+            title: 'Don Giovanni — scena Komandora',
+            file: 'YTDown.com_YouTube_Media_5fs0Pm0SxcQ_Commendatore-scene-Don-Giovanni-Atto-II-scena-XIX-W-A-Mozart-1756-1791_006_vbr.mp3'
+        },
+        {
+            id: 'mozart-piano-concerto-20',
+            composer: 'Wolfgang Amadeusz Mozart',
+            title: 'Koncert fortepianowy d-moll nr 20, KV 466',
+            file: 'YTDown.com_YouTube_Media_Im9ciB9N5BI_W-A-Mozart-Koncert-fortepianowy-d-moll-nr-20-KV-466_006_vbr.mp3'
+        },
+        {
+            id: 'mozart-requiem-kyrie',
+            composer: 'Wolfgang Amadeusz Mozart',
+            title: 'Requiem d-moll, KV 626 — Kyrie',
+            file: 'YTDown.com_YouTube_Media_NPlc28fzeMg_Requiem-d-moll-KV-626-Wolfgang-Amadeus-Mozart-Kyrie_007_vbr.mp3'
+        },
+        {
+            id: 'mozart-queen-of-night',
+            composer: 'Wolfgang Amadeusz Mozart',
+            title: 'Czarodziejski flet — aria Królowej Nocy',
+            file: 'YTDown.com_YouTube_Media_U6-dMpWZ8EU_W-A-Mozart-Czarodziejski-Flet-aria-Królowej-Nocy-Der-Hölle-Rache_006_vbr.mp3'
+        },
+        {
+            id: 'mozart-don-giovanni-overture',
+            composer: 'Wolfgang Amadeusz Mozart',
+            title: 'Don Giovanni — uwertura, KV 527',
+            file: 'YTDown.com_YouTube_Media_YhtyCOB1_vo_Mozart-Don-Giovanni-Overture-K-527-Jong-Jie-Yin-conductor-Sinfonietta-Cracovia_010_vbr.mp3'
+        },
+        {
+            id: 'mozart-requiem-confutatis',
+            composer: 'Wolfgang Amadeusz Mozart',
+            title: 'Requiem d-moll, KV 626 — Confutatis',
+            file: 'YTDown.com_YouTube_Media_eYFajuzdVgY_Mozart-Requiem-K-626-IIIe-Confutatis_008_vbr.mp3'
+        },
+        {
+            id: 'mozart-requiem-lacrimosa',
+            composer: 'Wolfgang Amadeusz Mozart',
+            title: 'Requiem d-moll, KV 626 — Lacrimosa',
+            file: 'YTDown.com_YouTube_Media_gP8IBS0sh8k_Mozart-ReQuiem-Lacrimosa_005_vbr.mp3'
+        },
+        {
+            id: 'mozart-figaro-overture',
+            composer: 'Wolfgang Amadeusz Mozart',
+            title: 'Wesele Figara — uwertura',
+            file: 'YTDown.com_YouTube_Media_ha_toHwodbk_W-A-Mozart-Opera-Wesele-Figara-Uwertura-Filharmonia-Uniwersytecka_006_vbr.mp3'
+        },
+        {
+            id: 'mozart-requiem-lux-aeterna',
+            composer: 'Wolfgang Amadeusz Mozart',
+            title: 'Requiem d-moll, KV 626 — Lux aeterna',
+            file: 'YTDown.com_YouTube_Media_hiND3YKaW-U_Lux-aeterna-W-A-Mozart-Requiem-d-moll_006_vbr.mp3',
+            alternateFiles: [
+                'YTDown.com_YouTube_Media_hiND3YKaW-U_Lux-aeterna-W-A-Mozart-Requiem-d-moll_006_vbr(1).mp3'
+            ]
+        },
+        {
+            id: 'mozart-eine-kleine-nachtmusik',
+            composer: 'Wolfgang Amadeusz Mozart',
+            title: 'Eine kleine Nachtmusik, KV 525',
+            file: 'YTDown.com_YouTube_Media_oy2zDJPIgwc_Eine-Kleine-Nachtmusik-Mozart_006_vbr.mp3'
+        },
+        {
+            id: 'haydn-surprise-symphony',
+            composer: 'Joseph Haydn',
+            title: 'Symfonia G-dur nr 94 „Niespodzianka” — cz. II',
+            file: 'YTDown.com_YouTube_Media_xJxGPXL1A4I_Haydn-Symphony-94-in-G-major-Surprise-2-Andante_008_vbr.mp3'
+        },
+        {
+            id: 'mozart-don-giovanni-la-ci-darem',
+            composer: 'Wolfgang Amadeusz Mozart',
+            title: 'Don Giovanni — Là ci darem la mano',
+            file: 'YTDown.com_YouTube_Media_xfti-KQoxXM_Mozart-Don-Giovanni-Là-ci-darem-la-mano-Claudio-Abbado_006_vbr.mp3'
         },
         {
             id: 'handel-fireworks-music',
@@ -2075,13 +2449,13 @@
     };
 
     const PROGRESS_MODULES = {
-        notes: { label: 'Nuty', color: '#38bdf8' },
-        music: { label: 'Utwory', color: '#a78bfa' },
-        intervals: { label: 'Interwały', color: '#22c55e' },
-        triads: { label: 'Trójdźwięki', color: '#f59e0b' },
-        scales: { label: 'Gamy', color: '#f472b6' },
-        rhythm: { label: 'Rytm', color: '#fb7185' },
-        'melodic-rhythm': { label: 'Rytm i melodia', color: '#f97316' }
+        notes: { label: 'Nuty', color: '#3fb950' },
+        music: { label: 'Utwory', color: '#3fb950' },
+        intervals: { label: 'Interwały', color: '#3fb950' },
+        triads: { label: 'Trójdźwięki', color: '#3fb950' },
+        scales: { label: 'Gamy', color: '#3fb950' },
+        rhythm: { label: 'Rytm', color: '#3fb950' },
+        'melodic-rhythm': { label: 'Rytm i melodia', color: '#3fb950' }
     };
 
     const ALL_BASE_NOTES = [];
@@ -2352,7 +2726,7 @@
         records.forEach((record, index) => {
             const point = addSvg('circle', {
                 cx: xPosition(index), cy: yPosition(record.percentage), r: 7,
-                fill: selectedModule === 'all' ? '#38bdf8' : PROGRESS_MODULES[selectedModule].color,
+                fill: selectedModule === 'all' ? '#3fb950' : PROGRESS_MODULES[selectedModule].color,
                 class: 'progress-chart-point'
             });
             const title = document.createElementNS(namespace, 'title');
@@ -2374,7 +2748,7 @@
         }, 'Wynik testu (%)');
 
         const legendModules = selectedModule === 'all'
-            ? [{ label: 'Średnia dzienna — wszystkie moduły', color: '#38bdf8' }]
+            ? [{ label: 'Średnia dzienna — wszystkie moduły', color: '#3fb950' }]
             : [{ label: PROGRESS_MODULES[selectedModule].label, color: PROGRESS_MODULES[selectedModule].color }];
         legendModules.forEach(moduleInfo => {
             const item = document.createElement('span');
@@ -2387,6 +2761,11 @@
             item.append(dot, label);
             legend.appendChild(item);
         });
+    }
+
+    function getMusicTrackFile(track) {
+        const files = [track.file, ...(track.alternateFiles || [])];
+        return files[Math.floor(Math.random() * files.length)];
     }
 
     function setMusicMode(mode) {
@@ -2436,7 +2815,7 @@
 
     function playLearningTrack(track, selectedButton) {
         musicLearnAudio.pause();
-        musicLearnAudio.src = `assets/${encodeURIComponent(track.file)}`;
+        musicLearnAudio.src = `assets/${encodeURIComponent(getMusicTrackFile(track))}`;
         musicLearnAudio.load();
         document.querySelectorAll('.music-learning-tile').forEach(button => button.classList.remove('active'));
         selectedButton.classList.add('active');
@@ -2474,7 +2853,7 @@
 
         musicAnswered = false;
         musicAudio.pause();
-        musicAudio.src = `assets/${encodeURIComponent(track.file)}`;
+        musicAudio.src = `assets/${encodeURIComponent(getMusicTrackFile(track))}`;
         musicAudio.load();
 
         document.getElementById('music-status').textContent =
@@ -4316,7 +4695,7 @@
             }))
             .sort((a, b) => a.min - b.min);
 
-        const bandColors = ['rgba(56, 189, 248, 0.12)', 'rgba(14, 165, 233, 0.08)'];
+        const bandColors = ['rgba(63, 185, 80, 0.12)', 'rgba(139, 148, 158, 0.08)'];
         ctx.save();
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
@@ -4339,7 +4718,7 @@
         const btn = document.getElementById('hint-toggle-btn');
         if (!btn) return;
         btn.classList.toggle('active', showOctaveHint);
-        btn.textContent = showOctaveHint ? '🙈 Ukryj podpowiedź' : '💡 Pokaż podpowiedź';
+        btn.textContent = showOctaveHint ? 'Ukryj podpowiedź' : 'Pokaż podpowiedź';
     }
 
     function redrawCurrentStaff() {
@@ -4747,9 +5126,9 @@
                 streak += 1;
                 if (streak > 0 && streak % 5 === 0) {
                     triggerConfetti();
-                    let title = `🔥 ${streak} Z RZĘDU!`;
-                    if (streak === 10) title = `💥 10 Z RZĘDU! MISTRZ!`;
-                    if (streak >= 15) title = `👑 ${streak} Z RZĘDU! MAESTRO!`;
+                    let title = `${streak} z rzędu`;
+                    if (streak === 10) title = '10 z rzędu — mistrzowsko!';
+                    if (streak >= 15) title = `${streak} z rzędu — maestro!`;
                     showStreakBanner(title);
                 }
             } else {
@@ -4803,18 +5182,18 @@
 
         const commentEl = document.getElementById('test-comment');
         if (percent === 100) {
-            commentEl.textContent = '🏆 Brawurowo! Perfekcyjny wynik!';
+            commentEl.textContent = 'Brawurowo! Perfekcyjny wynik!';
             commentEl.style.color = 'var(--correct)';
             triggerConfetti();
         } else if (percent >= 80) {
-            commentEl.textContent = '🌟 Świetny wynik! Bardzo dobra znajomość nut!';
+            commentEl.textContent = 'Świetny wynik! Bardzo dobra znajomość nut!';
             commentEl.style.color = 'var(--accent)';
             triggerConfetti();
         } else if (percent >= 50) {
-            commentEl.textContent = '👍 Dobry wynik, ale warto jeszcze poćwiczyć.';
+            commentEl.textContent = 'Dobry wynik, ale warto jeszcze poćwiczyć.';
             commentEl.style.color = 'var(--warning)';
         } else {
-            commentEl.textContent = '💪 Nie poddawaj się! Przećwicz nuty w Trybie Nauki i spróbuj ponownie.';
+            commentEl.textContent = 'Nie poddawaj się! Przećwicz nuty w trybie nauki i spróbuj ponownie.';
             commentEl.style.color = 'var(--wrong)';
         }
 
