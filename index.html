@@ -1638,6 +1638,7 @@
         </div>
         <div id="test-comment" style="font-size: 1.1rem; font-weight: bold;"></div>
         <div id="test-mistakes-summary" style="width: 100%; text-align: left;"></div>
+        <button class="btn btn-primary" id="notes-practice-btn" type="button" onclick="practiceNoteMistakes()" style="display: none;">Przećwicz błędne odpowiedzi</button>
         <button class="btn btn-primary" style="padding: 12px 24px; font-size: 1.05rem;" onclick="openTestConfig()">
             Rozpocznij nowy test
         </button>
@@ -1720,6 +1721,7 @@
         <h2>Runda zakończona</h2>
         <p>Twój wynik:</p>
         <div class="music-result-score" id="music-result-score"></div>
+        <button class="btn btn-primary" id="music-practice-btn" type="button" onclick="practiceMusicMistakes()" style="display: none;">Przećwicz błędne odpowiedzi</button>
         <button class="btn btn-primary" type="button" onclick="startMusicQuiz()">Zagraj ponownie</button>
     </section>
 
@@ -1784,6 +1786,7 @@
         <h2>Test zakończony</h2>
         <p>Twój wynik:</p>
         <div class="music-result-score" id="interval-result-score"></div>
+        <button class="btn btn-primary" id="interval-practice-btn" type="button" onclick="practiceIntervalMistakes()" style="display: none;">Przećwicz błędne odpowiedzi</button>
         <button class="btn btn-primary" type="button" onclick="setIntervalMode('test')">Wróć do ustawień testu</button>
     </section>
 
@@ -1844,6 +1847,7 @@
         <h2>Test zakończony</h2>
         <p>Twój wynik:</p>
         <div class="music-result-score" id="theory-result-score"></div>
+        <button class="btn btn-primary" id="theory-practice-btn" type="button" onclick="practiceTheoryMistakes()" style="display: none;">Przećwicz błędne odpowiedzi</button>
         <button class="btn btn-primary" type="button" onclick="setTheoryMode('test')">Wróć do ustawień testu</button>
     </section>
 
@@ -1969,6 +1973,7 @@
         <h2>Dyktando zakończone</h2>
         <p>Twój wynik:</p>
         <div class="music-result-score" id="rhythm-result-score"></div>
+        <button class="btn btn-primary" id="rhythm-practice-btn" type="button" onclick="practiceRhythmMistakes()" style="display: none;">Przećwicz błędne odpowiedzi</button>
         <button class="btn btn-primary" type="button" onclick="setRhythmMode('test')">Wróć do ustawień testu</button>
     </section>
 
@@ -2077,6 +2082,7 @@
         <h2>Dyktando zakończone</h2>
         <p>Twój wynik:</p>
         <div class="music-result-score" id="melodic-rhythm-result-score"></div>
+        <button class="btn btn-primary" id="melodic-rhythm-practice-btn" type="button" onclick="practiceMelodicRhythmMistakes()" style="display: none;">Przećwicz błędne odpowiedzi</button>
         <button class="btn btn-primary" type="button" onclick="setMelodicRhythmMode('test')">Wróć do ustawień testu</button>
     </section>
 
@@ -2478,12 +2484,14 @@
     let musicQuestionIndex = 0;
     let musicScore = 0;
     let musicAnswered = false;
+    let musicMistakes = [];
     let musicMode = 'learn';
     let musicQuestionMode = 'closed';
     let intervalQuestions = [];
     let intervalQuestionIndex = 0;
     let intervalScore = 0;
     let intervalAnswered = false;
+    let intervalMistakes = [];
     let intervalBaseMidi = 60;
     let intervalAudioContext = null;
     let pianoSampleBuffer = null;
@@ -2498,12 +2506,14 @@
     let theoryQuestionIndex = 0;
     let theoryScore = 0;
     let theoryAnswered = false;
+    let theoryMistakes = [];
     let theoryBaseMidi = 60;
     let rhythmQuestions = [];
     let rhythmQuestionIndex = 0;
     let rhythmScore = 0;
     let rhythmPossibleUnits = 0;
     let rhythmAnswered = false;
+    let rhythmMistakes = [];
     let rhythmQuestionMode = 'closed';
     let rhythmBarCount = 1;
     let rhythmUserEvents = [];
@@ -2513,6 +2523,7 @@
     let melodicRhythmScore = 0;
     let melodicRhythmPossibleUnits = 0;
     let melodicRhythmAnswered = false;
+    let melodicRhythmMistakes = [];
     let melodicRhythmQuestionMode = 'closed';
     let melodicRhythmBarCount = 1;
     let melodicRhythmUserEvents = [];
@@ -2552,6 +2563,7 @@
         correctCount: 0,
         mistakes: []
     };
+    let notePracticeQueue = null;
 
     const canvas = document.getElementById('staffCanvas');
     const ctx = canvas.getContext('2d');
@@ -2619,6 +2631,12 @@
         if (document.getElementById('progress-screen').style.display !== 'none') {
             renderProgressChart();
         }
+    }
+
+    function updatePracticeButton(buttonId, mistakeCount) {
+        const button = document.getElementById(buttonId);
+        button.style.display = mistakeCount > 0 ? 'block' : 'none';
+        button.textContent = `Przećwicz błędne odpowiedzi (${mistakeCount})`;
     }
 
     function averageProgressByDay(rawRecords, selectedModule) {
@@ -2827,11 +2845,14 @@
         });
     }
 
-    function startMusicQuiz() {
+    function startMusicQuiz(practiceQuestions = null) {
         musicAudio.pause();
         musicQuestionMode = document.getElementById('music-question-mode').value;
         const questionCount = Number(document.getElementById('music-question-count').value);
-        musicQuestions = shuffleItems(MUSIC_TRACKS).slice(0, questionCount);
+        musicMistakes = [];
+        musicQuestions = practiceQuestions
+            ? [...practiceQuestions]
+            : shuffleItems(MUSIC_TRACKS).slice(0, questionCount);
         musicQuestionIndex = 0;
         musicScore = 0;
         document.getElementById('music-learning-view').style.display = 'none';
@@ -2839,6 +2860,10 @@
         document.getElementById('music-quiz-content').style.display = 'block';
         document.getElementById('music-result-panel').style.display = 'none';
         loadMusicQuestion();
+    }
+
+    function practiceMusicMistakes() {
+        startMusicQuiz([...musicMistakes]);
     }
 
     function updateMusicTestProgress(completedQuestions) {
@@ -2953,6 +2978,7 @@
         const correctTrack = musicQuestions[musicQuestionIndex];
         const isCorrect = selectedId === correctTrack.id;
         if (isCorrect) musicScore++;
+        else musicMistakes.push(correctTrack);
 
         if (musicQuestionMode === 'closed') {
             document.querySelectorAll('#music-answer-grid .music-answer').forEach(button => {
@@ -2994,6 +3020,7 @@
         document.getElementById('music-result-panel').style.display = 'flex';
         document.getElementById('music-result-score').textContent =
             `${musicScore} / ${musicQuestions.length}`;
+        updatePracticeButton('music-practice-btn', musicMistakes.length);
     }
 
     function setIntervalMode(mode) {
@@ -3045,10 +3072,13 @@
         playIntervalSemitones(interval.semitones, intervalBaseMidi, 'interval-learning-feedback');
     }
 
-    function startIntervalTest() {
+    function startIntervalTest(practiceQuestions = null) {
         const questionCount = Number(document.getElementById('interval-question-count').value);
         intervalQuestionMode = document.getElementById('interval-question-mode').value;
-        intervalQuestions = shuffleItems(INTERVAL_TYPES).slice(0, questionCount);
+        intervalMistakes = [];
+        intervalQuestions = practiceQuestions
+            ? [...practiceQuestions]
+            : shuffleItems(INTERVAL_TYPES).slice(0, questionCount);
         intervalQuestionIndex = 0;
         intervalScore = 0;
 
@@ -3057,6 +3087,10 @@
         document.getElementById('interval-result-panel').style.display = 'none';
         document.getElementById('interval-test-view').style.display = 'block';
         loadIntervalQuestion();
+    }
+
+    function practiceIntervalMistakes() {
+        startIntervalTest([...intervalMistakes]);
     }
 
     function updateIntervalTestProgress(completedQuestions) {
@@ -3312,6 +3346,7 @@
         const correctInterval = intervalQuestions[intervalQuestionIndex];
         const isCorrect = selectedSemitones === correctInterval.semitones;
         if (isCorrect) intervalScore++;
+        else intervalMistakes.push(correctInterval);
 
         if (intervalQuestionMode === 'closed') {
             document.querySelectorAll('#interval-answer-grid .music-answer').forEach(button => {
@@ -3355,6 +3390,7 @@
         document.getElementById('interval-result-panel').style.display = 'flex';
         document.getElementById('interval-result-score').textContent =
             `${intervalScore} / ${intervalQuestions.length}`;
+        updatePracticeButton('interval-practice-btn', intervalMistakes.length);
     }
 
     function openTheoryModule(moduleId) {
@@ -3462,17 +3498,22 @@
         }
     }
 
-    function startTheoryTest() {
+    function startTheoryTest(practiceQuestions = null) {
         const module = THEORY_MODULES[currentTheoryModule];
         const questionCount = Number(document.getElementById('theory-question-count').value);
         theoryQuestionMode = document.getElementById('theory-question-mode').value;
-        theoryQuestions = [];
-        let previousId = null;
-        while (theoryQuestions.length < questionCount) {
-            const candidates = module.items.filter(item => item.id !== previousId);
-            const question = candidates[Math.floor(Math.random() * candidates.length)];
-            theoryQuestions.push(question);
-            previousId = question.id;
+        theoryMistakes = [];
+        if (practiceQuestions) {
+            theoryQuestions = [...practiceQuestions];
+        } else {
+            theoryQuestions = [];
+            let previousId = null;
+            while (theoryQuestions.length < questionCount) {
+                const candidates = module.items.filter(item => item.id !== previousId);
+                const question = candidates[Math.floor(Math.random() * candidates.length)];
+                theoryQuestions.push(question);
+                previousId = question.id;
+            }
         }
         theoryQuestionIndex = 0;
         theoryScore = 0;
@@ -3482,6 +3523,10 @@
         document.getElementById('theory-result-panel').style.display = 'none';
         document.getElementById('theory-test-view').style.display = 'block';
         loadTheoryQuestion();
+    }
+
+    function practiceTheoryMistakes() {
+        startTheoryTest([...theoryMistakes]);
     }
 
     function updateTheoryTestProgress(completedQuestions) {
@@ -3568,6 +3613,7 @@
         const question = theoryQuestions[theoryQuestionIndex];
         const isCorrect = selectedId === question.id;
         if (isCorrect) theoryScore++;
+        else theoryMistakes.push(question);
 
         if (theoryQuestionMode === 'closed') {
             document.querySelectorAll('#theory-answer-grid .music-answer').forEach(button => {
@@ -3608,6 +3654,7 @@
         document.getElementById('theory-result-panel').style.display = 'flex';
         document.getElementById('theory-result-score').textContent =
             `${theoryScore} / ${theoryQuestions.length}`;
+        updatePracticeButton('theory-practice-btn', theoryMistakes.length);
     }
 
     function openRhythmModule() {
@@ -3824,21 +3871,29 @@
         return pattern.events.map(event => `${event.beat}:${event.duration}:${Boolean(event.rest)}`).join('|');
     }
 
-    function startRhythmTest() {
-        const questionCount = Number(document.getElementById('rhythm-question-count').value);
-        rhythmBarCount = Number(document.getElementById('rhythm-bar-count').value);
-        rhythmQuestionMode = document.getElementById('rhythm-question-mode').value;
-        rhythmQuestions = [];
-        let previousSignature = null;
-        while (rhythmQuestions.length < questionCount) {
-            let question = generateRandomRhythm(rhythmBarCount);
-            let attempts = 0;
-            while (rhythmPatternSignature(question) === previousSignature && attempts < 12) {
-                question = generateRandomRhythm(rhythmBarCount);
-                attempts++;
+    function startRhythmTest(practiceQuestions = null) {
+        rhythmMistakes = [];
+        if (practiceQuestions) {
+            rhythmQuestions = practiceQuestions.map(question => ({
+                ...question,
+                events: question.events.map(event => ({ ...event }))
+            }));
+        } else {
+            const questionCount = Number(document.getElementById('rhythm-question-count').value);
+            rhythmBarCount = Number(document.getElementById('rhythm-bar-count').value);
+            rhythmQuestionMode = document.getElementById('rhythm-question-mode').value;
+            rhythmQuestions = [];
+            let previousSignature = null;
+            while (rhythmQuestions.length < questionCount) {
+                let question = generateRandomRhythm(rhythmBarCount);
+                let attempts = 0;
+                while (rhythmPatternSignature(question) === previousSignature && attempts < 12) {
+                    question = generateRandomRhythm(rhythmBarCount);
+                    attempts++;
+                }
+                rhythmQuestions.push(question);
+                previousSignature = rhythmPatternSignature(question);
             }
-            rhythmQuestions.push(question);
-            previousSignature = rhythmPatternSignature(question);
         }
         rhythmQuestionIndex = 0;
         rhythmScore = 0;
@@ -3849,6 +3904,10 @@
         document.getElementById('rhythm-result-panel').style.display = 'none';
         document.getElementById('rhythm-test-view').style.display = 'block';
         loadRhythmQuestion();
+    }
+
+    function practiceRhythmMistakes() {
+        startRhythmTest([...rhythmMistakes]);
     }
 
     function updateRhythmTestProgress(completedQuestions) {
@@ -4035,6 +4094,7 @@
             : answer;
         const grading = gradeRhythmEvents(answerEvents, correctPattern.events, rhythmBarCount * 4);
         const isPerfect = grading.percentage === 100;
+        if (!isPerfect) rhythmMistakes.push(correctPattern);
         rhythmScore += grading.correctUnits;
         rhythmPossibleUnits += grading.totalUnits;
         renderRhythmComparison(grading.markedEvents, correctPattern.events);
@@ -4087,6 +4147,7 @@
         document.getElementById('rhythm-test-view').style.display = 'none';
         document.getElementById('rhythm-result-panel').style.display = 'flex';
         document.getElementById('rhythm-result-score').textContent = `${getRhythmAverageScore()}%`;
+        updatePracticeButton('rhythm-practice-btn', rhythmMistakes.length);
     }
 
     function generateMelodicRhythm(barCount, name = 'Losowy wzorzec') {
@@ -4152,21 +4213,29 @@
         }
     }
 
-    function startMelodicRhythmTest() {
-        const questionCount = Number(document.getElementById('melodic-rhythm-question-count').value);
-        melodicRhythmBarCount = Number(document.getElementById('melodic-rhythm-bar-count').value);
-        melodicRhythmQuestionMode = document.getElementById('melodic-rhythm-question-mode').value;
-        melodicRhythmQuestions = [];
-        let previousSignature = null;
-        while (melodicRhythmQuestions.length < questionCount) {
-            let question = generateMelodicRhythm(melodicRhythmBarCount);
-            let attempts = 0;
-            while (melodicRhythmSignature(question) === previousSignature && attempts < 12) {
-                question = generateMelodicRhythm(melodicRhythmBarCount);
-                attempts++;
+    function startMelodicRhythmTest(practiceQuestions = null) {
+        melodicRhythmMistakes = [];
+        if (practiceQuestions) {
+            melodicRhythmQuestions = practiceQuestions.map(question => ({
+                ...question,
+                events: question.events.map(event => ({ ...event }))
+            }));
+        } else {
+            const questionCount = Number(document.getElementById('melodic-rhythm-question-count').value);
+            melodicRhythmBarCount = Number(document.getElementById('melodic-rhythm-bar-count').value);
+            melodicRhythmQuestionMode = document.getElementById('melodic-rhythm-question-mode').value;
+            melodicRhythmQuestions = [];
+            let previousSignature = null;
+            while (melodicRhythmQuestions.length < questionCount) {
+                let question = generateMelodicRhythm(melodicRhythmBarCount);
+                let attempts = 0;
+                while (melodicRhythmSignature(question) === previousSignature && attempts < 12) {
+                    question = generateMelodicRhythm(melodicRhythmBarCount);
+                    attempts++;
+                }
+                melodicRhythmQuestions.push(question);
+                previousSignature = melodicRhythmSignature(question);
             }
-            melodicRhythmQuestions.push(question);
-            previousSignature = melodicRhythmSignature(question);
         }
         melodicRhythmQuestionIndex = 0;
         melodicRhythmScore = 0;
@@ -4176,6 +4245,10 @@
         document.getElementById('melodic-rhythm-result-panel').style.display = 'none';
         document.getElementById('melodic-rhythm-test-view').style.display = 'block';
         loadMelodicRhythmQuestion();
+    }
+
+    function practiceMelodicRhythmMistakes() {
+        startMelodicRhythmTest([...melodicRhythmMistakes]);
     }
 
     function getMelodicRhythmAverageScore() {
@@ -4320,6 +4393,7 @@
             : answer;
         const grading = gradeRhythmEvents(answerEvents, correctPattern.events, melodicRhythmBarCount * 4, true);
         const isPerfect = grading.percentage === 100;
+        if (!isPerfect) melodicRhythmMistakes.push(correctPattern);
         melodicRhythmScore += grading.correctUnits;
         melodicRhythmPossibleUnits += grading.totalUnits;
 
@@ -4385,6 +4459,7 @@
         document.getElementById('melodic-rhythm-test-view').style.display = 'none';
         document.getElementById('melodic-rhythm-result-panel').style.display = 'flex';
         document.getElementById('melodic-rhythm-result-score').textContent = `${getMelodicRhythmAverageScore()}%`;
+        updatePracticeButton('melodic-rhythm-practice-btn', melodicRhythmMistakes.length);
     }
 
     function updateDifficultyDescription() {
@@ -4512,6 +4587,7 @@
     }
 
     function startTest() {
+        notePracticeQueue = null;
         testState = {
             total: testConfig.questionCount,
             current: 1,
@@ -4524,6 +4600,32 @@
         document.getElementById('test-results-card').style.display = 'none';
         updateTestProgressUI();
         nextQuestion();
+    }
+
+    function startNotePracticeTest(notes) {
+        notePracticeQueue = notes.map(note => ({ ...note }));
+        testState = {
+            total: notePracticeQueue.length,
+            current: 1,
+            correctCount: 0,
+            mistakes: []
+        };
+        document.getElementById('test-config-card').style.display = 'none';
+        document.getElementById('test-results-card').style.display = 'none';
+        document.getElementById('sub-mode-selector').style.display = 'none';
+        document.getElementById('canvas-wrapper').style.display = 'flex';
+        document.getElementById('controls').style.display = 'flex';
+        document.getElementById('instruction').style.display = 'block';
+        document.getElementById('test-progress-container').style.display = 'block';
+        recentQuestionsQueue = [];
+        mustAskSimilar = false;
+        updateTestProgressUI();
+        nextQuestion();
+    }
+
+    function practiceNoteMistakes() {
+        const notes = testState.mistakes.map(mistake => mistake.note).filter(Boolean);
+        if (notes.length > 0) startNotePracticeTest(notes);
     }
 
     function updateTestProgressUI() {
@@ -4992,7 +5094,9 @@
     }
 
     function nextQuestion() {
-        targetNote = getRandomNote();
+        targetNote = mainTab === 'test' && notePracticeQueue
+            ? { ...notePracticeQueue[testState.current - 1] }
+            : getRandomNote();
         selectedPitchIndex = null;
         userAccidental = '';
         document.getElementById('feedback').textContent = '';
@@ -5038,7 +5142,8 @@
         } else {
             testState.mistakes.push({
                 target: targetFullName,
-                user: userEnteredFullName
+                user: userEnteredFullName,
+                note: { ...targetNote }
             });
         }
     }
@@ -5212,6 +5317,7 @@
             html += '</ul>';
             summaryContainer.innerHTML = html;
         }
+        updatePracticeButton('notes-practice-btn', testState.mistakes.length);
     }
 
     canvas.addEventListener('pointerdown', (e) => {
