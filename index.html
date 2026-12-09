@@ -1678,13 +1678,19 @@
     <section class="test-config-card music-test-config" id="music-test-config">
         <h2 style="color: var(--accent); text-align: center;">Personalizacja testu</h2>
         <div class="config-group">
+            <label for="music-composer-filter">Kompozytor</label>
+            <select id="music-composer-filter" onchange="updateMusicQuestionCountOptions()">
+                <option value="all">Wszyscy kompozytorzy</option>
+            </select>
+        </div>
+        <div class="config-group">
             <label for="music-question-count">Liczba pytań</label>
             <select id="music-question-count">
                 <option value="5">5 pytań</option>
                 <option value="10" selected>10 pytań</option>
                 <option value="15">15 pytań</option>
                 <option value="20">20 pytań</option>
-                <option value="33">33 pytania (wszystkie utwory)</option>
+                <option value="all">Wszystkie utwory</option>
             </select>
         </div>
         <div class="config-group">
@@ -2383,6 +2389,17 @@
         }
     ];
 
+    const MUSIC_LEARNING_TRACKS = MUSIC_TRACKS.flatMap(track => [
+        { ...track, alternateFiles: [] },
+        ...(track.alternateFiles || []).map((file, index) => ({
+            ...track,
+            id: `${track.id}-recording-${index + 1}`,
+            title: `${track.title} — nagranie alternatywne ${index + 1}`,
+            file,
+            alternateFiles: []
+        }))
+    ]);
+
     const INTERVAL_TYPES = [
         { semitones: 0, notation: '1', name: 'Pryma czysta', aliases: ['1', 'pryma', 'unison'] },
         { semitones: 1, notation: '2>', name: 'Sekunda mała', aliases: ['2>'] },
@@ -2582,7 +2599,10 @@
         document.getElementById('melodic-rhythm-screen').style.display = isMelodicRhythmModule ? 'flex' : 'none';
         document.getElementById('progress-screen').style.display = moduleName === 'progress' ? 'flex' : 'none';
 
-        if (moduleName === 'music') setMusicMode('learn');
+        if (moduleName === 'music') {
+            populateMusicComposerFilter();
+            setMusicMode('learn');
+        }
         if (moduleName === 'intervals') setIntervalMode('learn');
         if (isTheoryModule) openTheoryModule(moduleName);
         if (moduleName === 'rhythm') openRhythmModule();
@@ -2808,11 +2828,47 @@
         }
     }
 
+    function populateMusicComposerFilter() {
+        const composerFilter = document.getElementById('music-composer-filter');
+        const selectedComposer = composerFilter.value || 'all';
+        const composers = [...new Set(MUSIC_TRACKS.map(track => track.composer))]
+            .sort((a, b) => a.localeCompare(b, 'pl'));
+
+        composerFilter.replaceChildren(
+            new Option('Wszyscy kompozytorzy', 'all'),
+            ...composers.map(composer => new Option(composer, composer))
+        );
+        composerFilter.value = composers.includes(selectedComposer) ? selectedComposer : 'all';
+        updateMusicQuestionCountOptions();
+    }
+
+    function updateMusicQuestionCountOptions() {
+        const selectedComposer = document.getElementById('music-composer-filter').value;
+        const availableCount = selectedComposer === 'all'
+            ? MUSIC_TRACKS.length
+            : MUSIC_TRACKS.filter(track => track.composer === selectedComposer).length;
+        const questionCount = document.getElementById('music-question-count');
+        const allTracksOption = questionCount.querySelector('option[value="all"]');
+        allTracksOption.textContent = `Wszystkie utwory (${availableCount})`;
+
+        const numberedOptions = [...questionCount.options].filter(option => option.value !== 'all');
+        numberedOptions.forEach(option => {
+            option.disabled = Number(option.value) > availableCount;
+        });
+
+        if (questionCount.selectedOptions[0].disabled) {
+            const availableOptions = numberedOptions.filter(option => !option.disabled);
+            questionCount.value = availableOptions.length
+                ? availableOptions[availableOptions.length - 1].value
+                : 'all';
+        }
+    }
+
     function renderMusicLearningTiles() {
         const grid = document.getElementById('music-learning-grid');
         grid.innerHTML = '';
 
-        MUSIC_TRACKS.forEach(track => {
+        MUSIC_LEARNING_TRACKS.forEach(track => {
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'music-learning-tile';
@@ -2848,11 +2904,15 @@
     function startMusicQuiz(practiceQuestions = null) {
         musicAudio.pause();
         musicQuestionMode = document.getElementById('music-question-mode').value;
-        const questionCount = Number(document.getElementById('music-question-count').value);
+        const composerFilter = document.getElementById('music-composer-filter').value;
+        const questionCount = document.getElementById('music-question-count').value;
+        const availableTracks = composerFilter === 'all'
+            ? MUSIC_TRACKS
+            : MUSIC_TRACKS.filter(track => track.composer === composerFilter);
         musicMistakes = [];
         musicQuestions = practiceQuestions
             ? [...practiceQuestions]
-            : shuffleItems(MUSIC_TRACKS).slice(0, questionCount);
+            : shuffleItems(availableTracks).slice(0, questionCount === 'all' ? availableTracks.length : Number(questionCount));
         musicQuestionIndex = 0;
         musicScore = 0;
         document.getElementById('music-learning-view').style.display = 'none';
