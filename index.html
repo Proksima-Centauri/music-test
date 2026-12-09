@@ -2394,7 +2394,7 @@
         ...(track.alternateFiles || []).map((file, index) => ({
             ...track,
             id: `${track.id}-recording-${index + 1}`,
-            title: `${track.title} — nagranie alternatywne ${index + 1}`,
+            title: track.title,
             file,
             alternateFiles: []
         }))
@@ -2999,7 +2999,7 @@
                 .replace(/[.,:;!?()[\]"']/g, ' ')
                 .replace(/\s+/g, ' ')
                 .trim();
-            if (searchableText.includes(answer)) return true;
+            if (` ${searchableText} `.includes(` ${answer} `)) return true;
 
             const significantShortWords = new Set(['cz', 'nr', 'g', 'f', 'd']);
             const queryWords = answer.split(' ').filter(word =>
